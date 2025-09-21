@@ -10,8 +10,9 @@ export const bookItinerary = async (req: Request, res: Response) => {
   }
 
   try {
-    const bookingResult = await book(value);
-    const order = await createOrder(bookingResult.price);
+    const adapter = emtRemoteAdapter || emtMockAdapter;
+    const bookingResult = await adapter.book(value);
+    const order = await createOrder(bookingResult.breakdown.reduce((acc, item) => acc + item.amount, 0));
     res.status(201).json({ booking: bookingResult, order });
   } catch (err) {
     res.status(500).json({ error: 'Booking failed' });
