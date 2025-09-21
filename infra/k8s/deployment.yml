@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: trip-planner-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: trip-planner-web
+  template:
+    metadata:
+      labels:
+        app: trip-planner-web
+    spec:
+      containers:
+      - name: trip-planner-web
+        image: your-registry/trip-planner-web
+        ports:
+        - containerPort: 3000
