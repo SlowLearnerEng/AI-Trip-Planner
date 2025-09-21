@@ -1,13 +1,15 @@
 import Razorpay from 'razorpay';
 import crypto from 'crypto';
 
-const razorpay = new Razorpay({
-  key_id: process.env.RAZORPAY_KEY_ID || '',
-  key_secret: process.env.RAZORPAY_KEY_SECRET || '',
-});
+const razorpay = process.env.RAZORPAY_KEY_ID 
+  ? new Razorpay({
+      key_id: process.env.RAZORPAY_KEY_ID,
+      key_secret: process.env.RAZORPAY_KEY_SECRET || '',
+    })
+  : null;
 
 export async function createOrder(amount: number, currency: string = 'INR') {
-  if (!process.env.RAZORPAY_KEY_ID) {
+  if (!razorpay) {
     return { id: `mock_order_${Date.now()}`, amount, currency };
   }
   const options = { amount: amount * 100, currency, receipt: `receipt_order_${Date.now()}` };

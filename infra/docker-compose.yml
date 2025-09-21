@@ -12,3 +12,5 @@ services:
     build: ./services/worker
   redis:
     image: "redis:alpine"
+    ports:
+      - "6379:6379"

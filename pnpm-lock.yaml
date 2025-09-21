@@ -92,6 +92,10 @@ importers:
         version: 5.9.2
 
   libs/shared:
+    dependencies:
+      '@google-cloud/vertexai':
+        specifier: ^1.7.0
+        version: 1.10.0
     devDependencies:
       typescript:
         specifier: ^5.4.5
@@ -139,6 +143,9 @@ importers:
       bullmq:
         specifier: ^5.8.2
         version: 5.58.7
+      ioredis:
+        specifier: ^5.7.0
+        version: 5.7.0
       redis:
         specifier: ^4.6.14
         version: 4.7.1
@@ -457,6 +464,10 @@ packages:
   '@google-cloud/storage@7.17.1':
     resolution: {integrity: sha512-2FMQbpU7qK+OtBPaegC6n+XevgZksobUGo6mGKnXNmeZpvLiAo1gTAE3oTKsrMGDV4VtL8Zzpono0YsK/Q7Iqg==}
     engines: {node: '>=14'}
+
+  '@google-cloud/vertexai@1.10.0':
+    resolution: {integrity: sha512-HqYqoivNtkq59po8m7KI0n+lWKdz4kabENncYQXZCX/hBWJfXtKAfR/2nUQsP+TwSfHKoA7zDL2RrJYIv/j3VQ==}
+    engines: {node: '>=18.0.0'}
 
   '@grpc/grpc-js@1.14.0':
     resolution: {integrity: sha512-N8Jx6PaYzcTRNzirReJCtADVoq4z7+1KQ4E70jTg/koQiMoUSN1kbNjPOqpPbhMFhfU1/l7ixspPl8dNY+FoUg==}
@@ -4402,6 +4413,13 @@ snapshots:
       - encoding
       - supports-color
     optional: true
+
+  '@google-cloud/vertexai@1.10.0':
+    dependencies:
+      google-auth-library: 9.15.1
+    transitivePeerDependencies:
+      - encoding
+      - supports-color
 
   '@grpc/grpc-js@1.14.0':
     dependencies:
