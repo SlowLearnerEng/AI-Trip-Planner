@@ -1,16 +1,49 @@
 version: '3.8'
 services:
+  nginx:
+    image: nginx:latest
+    ports:
+      - "80:80"
+    volumes:
+      - ./infra/nginx/default.conf:/etc/nginx/conf.d/default.conf
+    depends_on:
+      - web
+      - api
+
   web:
-    build: ./apps/web
+    build:
+      context: ./apps/web
+      dockerfile: Dockerfile
     ports:
       - "3000:3000"
+    environment:
+      - NEXT_PUBLIC_MAPS_API_KEY=${NEXT_PUBLIC_MAPS_API_KEY}
+
   api:
-    build: ./services/api
+    build:
+      context: ./services/api
+      dockerfile: Dockerfile
     ports:
-      - "3001:3001"
-  worker:
-    build: ./services/worker
+      - "4000:4000"
+    environment:
+      - DATABASE_URL=${DATABASE_URL}
+      - FIREBASE_PROJECT_ID=${FIREBASE_PROJECT_ID}
+      - FIREBASE_ADMIN_KEY_PATH=${FIREBASE_ADMIN_KEY_PATH}
+      - EMT_API_KEY=${EMT_API_KEY}
+      - RAZORPAY_KEY_ID=${RAZORPAY_KEY_ID}
+      - RAZORPAY_KEY_SECRET=${RAZORPAY_KEY_SECRET}
+      - GOOGLE_APPLICATION_CREDENTIALS=${GOOGLE_APPLICATION_CREDENTIALS}
+
   redis:
-    image: "redis:alpine"
+    image: redis:alpine
     ports:
       - "6379:6379"
+
+  firebase:
+    image: "google-cloud-tools/firebase-emulator:latest"
+    ports:
+      - "9099:9099" # Auth
+      - "8080:8080" # Firestore
+      - "9000:9000" # Realtime Database
+      - "9199:9199" # Storage
+      - "4000:4000" # Emulator Hub
