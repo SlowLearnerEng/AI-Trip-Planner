@@ -46,4 +46,4 @@ services:
       - "8080:8080" # Firestore
       - "9000:9000" # Realtime Database
       - "9199:9199" # Storage
-      - "4000:4000" # Emulator Hub
+      - "4001:4000" # Emulator Hub

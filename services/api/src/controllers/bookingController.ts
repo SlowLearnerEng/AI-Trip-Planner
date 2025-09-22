@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { book } from '../connectors/emt/book';
+import { emtRemoteAdapter, emtMockAdapter } from '../connectors/emt';
 import { createOrder, verifySignature } from '../services/paymentService';
 import { bookItinerarySchema } from '../utils/validation';
 

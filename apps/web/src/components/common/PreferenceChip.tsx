@@ -2,12 +2,15 @@
 
 import { useState } from 'react';
 
-export default function PreferenceChip({ label, onSelect }) {
-  const [isSelected, setIsSelected] = useState(false);
+export default function PreferenceChip({ label, onSelect, selected }) {
+  const [internalSelected, setInternalSelected] = useState(false);
+  const isSelected = selected !== undefined ? selected : internalSelected;
 
   const handleClick = () => {
-    setIsSelected(!isSelected);
-    onSelect(label, !isSelected);
+    if (selected === undefined) {
+      setInternalSelected(!internalSelected);
+    }
+    onSelect();
   };
 
   return (

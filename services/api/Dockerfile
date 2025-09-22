@@ -25,6 +25,7 @@ EXPOSE 4000
 
 CMD ["pnpm", "start"]
 
+RUN apk add --no-cache curl
 HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
-  CMD wget -q --tries=1 -O- http://localhost:4000/api/v1/healthz || exit 1
+  CMD curl -f http://localhost:4000/api/v1/healthz || exit 1
 
